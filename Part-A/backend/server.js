@@ -4,9 +4,15 @@ const path = require('path');
 const cors = require('cors');
 
 const app = express();
-const PORT = 3000;
+const PORT = process.env.PORT || 3000;
 
-app.use(cors());
+app.use(cors({
+  origin: [
+    'https://zeero-stocks.vercel.app',
+    'https://zeerostocks.onrender.com'
+  ]
+}));
+
 // Load inventory data
 const inventoryPath = path.join(__dirname, 'data', 'inventory.json');
 const inventory = JSON.parse(fs.readFileSync(inventoryPath, 'utf8'));
